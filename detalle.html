@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ libro.titulo }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            background-color: #f9f9f9;
+        }
+        .detalle {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 2em;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            padding: 0.5em 1em;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="detalle">
+    <h1>{{ libro.titulo }}</h1>
+    <p><strong>Autor:</strong> {{ libro.autor }}</p>
+    <p><strong>Editorial:</strong> {{ libro.editorial }}</p>
+    <p><strong>Materia:</strong> {{ libro.materia }}</p>
+    <p><strong>Colección:</strong> {{ libro.coleccion }}</p>
+    <p><strong>Descripción:</strong> No disponible</p>
+    <p><strong>Precio:</strong> €{{ libro.precio }}</p>
+    <a href="/leer/{{ libro.id }}"><button>Comenzar lectura</button></a>
+</div>
+
+
+    <script>
+        function comprar() {
+            fetch(`/comprar/{{ loop.index0 }}`, { method: 'POST' })
+                .then(res => res.json())
+                .then(data => alert(data.mensaje || data.error));
+        }
+    </script>
+</body>
+</html>

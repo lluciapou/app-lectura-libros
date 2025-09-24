@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 2em;
+    background-color: #f9f9f9;
+}
+
+.libro {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 1em;
+    margin-bottom: 1em;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 0.5em 1em;
+    cursor: pointer;
+    border-radius: 3px;
+}
+@media (max-width: 600px) {
+    body {
+        margin: 1em;
+    }
+    .libro {
+        padding: 1em;
+        font-size: 0.95em;
+    }
+    h2 {
+        font-size: 1.2em;
+    }
+    button {
+        width: 100%;
+        margin-top: 0.5em;
+    }
+    input#buscador {
+        font-size: 1em;
+    }
+}
+

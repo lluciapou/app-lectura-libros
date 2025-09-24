@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Libros</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            background-color: #f9f9f9;
+        }
+        .libro {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 1em;
+            margin-bottom: 1em;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            padding: 0.5em 1em;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Catálogo de Lecturas</h1>
+	<input type="text" id="buscador" placeholder="Buscar por título, autor o materia..." style="width: 100%; padding: 0.5em; margin-bottom: 1em;">
+    <div id="libros"></div>
+
+   <script>
+    let librosOriginales = [];
+
+    fetch('/libros')
+        .then(response => response.json())
+        .then(data => {
+            librosOriginales = data;
+            mostrarLibros(data);
+        });
+
+    function mostrarLibros(libros) {
+        const contenedor = document.getElementById('libros');
+        contenedor.innerHTML = '';
+        libros.forEach((libro, index) => {
+            const card = document.createElement('div');
+            card.className = 'libro';
+            card.innerHTML = `
+                <h2>${libro.titulo}</h2>
+                <p><strong>Autor:</strong> ${libro.autor}</p>
+                <p><strong>Editorial:</strong> ${libro.editorial}</p>
+                <p><strong>Materia:</strong> ${libro.materia}</p>
+                <p><strong>Colección:</strong> ${libro.coleccion}</p>
+                <p><strong>Precio:</strong> €${libro.precio}</p>
+                <button onclick="comprar(${index})">Comprar lectura</button>
+                <a href="/detalle/${index}"><button>Ver más</button></a>
+            `;
+            contenedor.appendChild(card);
+        });
+    }
+
+    document.getElementById('buscador').addEventListener('input', function () {
+        const texto = this.value.toLowerCase();
+        const filtrados = librosOriginales.filter(libro =>
+            libro.titulo.toLowerCase().includes(texto) ||
+            libro.autor.toLowerCase().includes(texto) ||
+            libro.materia.toLowerCase().includes(texto)
+        );
+        mostrarLibros(filtrados);
+    });
+
+    function comprar(indice) {
+        fetch(`/comprar/${indice}`, { method: 'POST' })
+            .then(res => res.json())
+            .then(data => alert(data.mensaje || data.error));
+    }
+</script>
+
+</body>
+</html>
